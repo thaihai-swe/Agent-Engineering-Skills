@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import math
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -73,6 +74,24 @@ def validate_html_svg(filepath):
             
     if not viewbox:
         print("FAIL: SVG element is missing a viewBox attribute.")
+        return False
+
+    try:
+        viewbox_values = [float(value) for value in viewbox.replace(',', ' ').split()]
+    except ValueError:
+        print(f"FAIL: SVG viewBox is not numeric: {viewbox!r}")
+        return False
+
+    if len(viewbox_values) != 4 or not all(math.isfinite(value) for value in viewbox_values):
+        print(f"FAIL: SVG viewBox must contain four finite numbers: {viewbox!r}")
+        return False
+
+    if viewbox_values[2] <= 0 or viewbox_values[3] <= 0:
+        print(f"FAIL: SVG viewBox width and height must be positive: {viewbox!r}")
+        return False
+
+    if root.attrib.get('data-auto-viewbox') == 'true' and 'fitViewBoxToContent' not in html_content:
+        print("FAIL: SVG requests automatic viewBox fitting but the fitting script is missing.")
         return False
     
     # Collect all IDs in the SVG to verify references

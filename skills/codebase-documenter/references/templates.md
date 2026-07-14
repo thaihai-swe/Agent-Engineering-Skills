@@ -96,6 +96,14 @@ graph TB
 ```markdown
 # Components
 
+## Directory Structure
+
+Run `bash scripts/map-workspace.sh <repository-root>` before writing this section. Render the report as a concise table; use its directory, file-count, line-count, and dominant-file-type values exactly. Exclude generated and dependency directories unless they are necessary to understand runtime or deployment behavior.
+
+| Directory | Files | Lines | Dominant Types | Purpose |
+|-|-:|-:|-|-|
+| `src/` | [report value] | [report value] | [report value] | [verified responsibility] |
+
 ## [Component Name]
 
 - Path: `src/path/`

@@ -153,7 +153,7 @@
     <h1 class="diagram-title">DIAGRAM TITLE</h1>
     <p class="diagram-subtitle">DIAGRAM SUBTITLE</p>
 
-    <svg id="diagram" viewBox="0 0 1100 700" xmlns="http://www.w3.org/2000/svg">
+    <svg id="diagram" viewBox="0 0 1100 700" data-auto-viewbox="true" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
           <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--grid)" stroke-width="0.5"/>
@@ -170,11 +170,13 @@
       <rect width="100%" height="100%" fill="var(--bg)"/>
       <rect width="100%" height="100%" fill="url(#grid)"/>
 
-      <!-- STEP 1: Draw all arrows/connections HERE (before components) -->
-      <!-- connections go here -->
+      <g id="diagram-content">
+        <!-- STEP 1: Draw all arrows/connections HERE (before components) -->
+        <!-- connections go here -->
 
-      <!-- STEP 2: Draw all component boxes HERE (after connections) -->
-      <!-- components go here -->
+        <!-- STEP 2: Draw all component boxes HERE (after connections) -->
+        <!-- components go here -->
+      </g>
     </svg>
   </div>
 
@@ -229,6 +231,22 @@
     const svgEl = document.getElementById('diagram');
     const SCALE = 4;
     const TITLE = (document.querySelector('h1.diagram-title')?.textContent || 'diagram').trim().replace(/\s+/g, '-');
+
+    function fitViewBoxToContent() {
+      const content = document.getElementById('diagram-content');
+      if (!content || svgEl.dataset.autoViewbox !== 'true') return;
+
+      const bounds = content.getBBox();
+      if (bounds.width === 0 || bounds.height === 0) return;
+
+      const padding = 40;
+      svgEl.setAttribute(
+        'viewBox',
+        `${bounds.x - padding} ${bounds.y - padding} ${bounds.width + padding * 2} ${bounds.height + padding * 2}`,
+      );
+    }
+
+    fitViewBoxToContent();
 
     function svgToPng(scale, format) {
       return new Promise(resolve => {

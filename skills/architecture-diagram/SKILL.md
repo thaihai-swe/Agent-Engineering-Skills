@@ -46,7 +46,7 @@ Use `visualize-diagram` instead when the user wants editable Mermaid, a Markdown
 4. **Plan** coordinates using `references/layout-guides.md`; increase canvas size rather than compressing content.
 5. **Construct** SVG arrows before component nodes so nodes mask connector lines.
 6. **Use** reusable shapes and CSS variables from `references/svg-patterns.md`.
-7. **Assemble** the complete HTML artifact with title, subtitle, inline SVG, theme controls, and export controls.
+7. **Assemble** the complete HTML artifact with title, subtitle, inline SVG, theme controls, and export controls. Keep generated nodes and connectors inside `#diagram-content`; the template fits the viewBox to this group with 40px padding at runtime. Retain a valid static fallback `viewBox` for non-browser inspection and validation.
 8. **Validate** the final SVG with `scripts/validate-svg.py`.
 9. **Report** the absolute path to the generated HTML file.
 
@@ -60,6 +60,7 @@ Use `visualize-diagram` instead when the user wants editable Mermaid, a Markdown
 - Use semantic shapes consistently: hexagons for agents/gateways, cylinders for storage, diamonds for decisions, dashed rectangles for external systems.
 - Keep labels short; split crowded diagrams into multiple views.
 - Preserve an opaque background mask behind each component when connectors could bleed through.
+- Do not add content outside `#diagram-content` except SVG definitions and background layers; only the content group participates in automatic viewport sizing.
 
 ## Output Contract
 
