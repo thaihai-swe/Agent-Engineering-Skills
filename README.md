@@ -21,23 +21,17 @@ For complete instructions, decision trees, recommended skill combinations, and t
 
 ## Quick Start
 
-### 1. Install with `npx skills`
+Install these skills with the [`skills`](https://github.com/vercel-labs/skills) CLI.
 
-After this repository is published at `thaihai-swe/Agent-Engineering-Skills`, install the package with the Skills CLI.
+### Install all skills
 
-#### Preview the available skills
-
-```bash
-npx skills add thaihai-swe/Agent-Engineering-Skills --list
-```
-
-#### Install all six skills
+Install every skill from this toolkit into the current project:
 
 ```bash
 npx skills add thaihai-swe/Agent-Engineering-Skills --all
 ```
 
-#### Install selected skills
+### Install selected skills
 
 ```bash
 npx skills add thaihai-swe/Agent-Engineering-Skills \
@@ -46,41 +40,109 @@ npx skills add thaihai-swe/Agent-Engineering-Skills \
   --skill visualize-diagram
 ```
 
-#### Install globally
+You can repeat `--skill`/`-s` to select more than one skill.
 
-Use `-g` when the skills should be available across projects instead of only in the current project.
+### Preview available skills
 
 ```bash
-npx skills add thaihai-swe/Agent-Engineering-Skills --all -g
+npx skills add thaihai-swe/Agent-Engineering-Skills --list
 ```
 
-#### Install non-interactively
+### Install globally
 
-Use `-y` for scripts, CI, or automated setup.
+Use `--global`/`-g` to make the skills available across projects instead of installing them only in the current project:
 
 ```bash
-npx skills add thaihai-swe/Agent-Engineering-Skills --all -g -y
+npx skills add thaihai-swe/Agent-Engineering-Skills --all --global
 ```
 
-The CLI also accepts a full repository URL or a local path:
+### Install for a specific agent
+
+Use `--agent`/`-a` when the skills should be installed for a particular supported agent:
 
 ```bash
+npx skills add thaihai-swe/Agent-Engineering-Skills \
+  --all \
+  --agent codex
+```
+
+Use multiple `--agent` options when installing the same skills for more than one agent:
+
+```bash
+npx skills add thaihai-swe/Agent-Engineering-Skills \
+  --all \
+  --agent codex \
+  --agent claude-code
+```
+
+### Install without prompts
+
+Use `--yes`/`-y` for scripts, CI, or automated setup:
+
+```bash
+npx skills add thaihai-swe/Agent-Engineering-Skills --all --global --yes
+```
+
+### Copy files instead of symlinking
+
+Use `--copy` when the target environment should receive independent copies of the skill files:
+
+```bash
+npx skills add thaihai-swe/Agent-Engineering-Skills \
+  --all \
+  --copy
+```
+
+### Install from another source
+
+The CLI accepts GitHub shorthand, a full repository URL, or a local path:
+
+```bash
+# GitHub shorthand
+npx skills add thaihai-swe/Agent-Engineering-Skills --all
+
+# Full repository URL
 npx skills add https://github.com/thaihai-swe/Agent-Engineering-Skills --all
+
+# Local checkout
 npx skills add ./Agent-Engineering-Skills --all
 ```
 
-#### Manage installed skills
+### Installation options
+
+| Option | Short form | Purpose |
+| --- | --- | --- |
+| `--all` | — | Install every skill discovered in the source. |
+| `--skill <name>` | `-s <name>` | Install only the named skill; repeat for multiple skills. |
+| `--list` | `-l` | List available skills without installing them. |
+| `--agent <name>` | `-a <name>` | Target a specific supported agent; repeat for multiple agents. |
+| `--global` | `-g` | Install globally instead of only in the current project. |
+| `--copy` | — | Copy skill files instead of creating symlinks. |
+| `--yes` | `-y` | Accept installation prompts automatically. |
+
+For example, install only the documentation skills globally, copy their files, and skip prompts:
+
+```bash
+npx skills add thaihai-swe/Agent-Engineering-Skills \
+  --skill codebase-documenter \
+  --skill technical-docs \
+  --global \
+  --copy \
+  --yes
+```
+
+### Manage installed skills
 
 ```bash
 npx skills list
 npx skills check
 npx skills update
-npx skills remove
+npx skills remove <skill-name>
 ```
 
 ---
 
-### 2. Basic Invocation Examples
+## Basic Invocation Examples
 
 Once loaded by your agent, trigger the skills using these prompts:
 
