@@ -58,6 +58,7 @@ npx skills remove
 | `technical-docs`         | One feature or contract | You need API, CLI, schema, flow, or integration documentation | Focused Markdown        |
 | `coding-rules-generator` | Project standards       | You need AI-followable coding rules for a tech stack          | `RULES.md`              |
 | `design-patterns`        | Pattern analysis        | You need GoF pattern detection, suggestion, or evaluation     | JSON or Markdown report |
+| `pylint-fixer`           | Python lint cleanup     | You need to collect and fix every Pylint issue in a path      | Clean source + reports  |
 | `visualize-diagram`      | Documentation diagrams  | You need editable Mermaid or static SVG                       | `.mmd` or `.svg`        |
 | `architecture-diagram`   | Presentation diagrams   | You need polished interactive HTML with inline SVG            | Self-contained `.html`  |
 
@@ -71,9 +72,10 @@ Ask these questions in order:
 2. **Is the subject one feature, interface, migration, or integration?** Use `technical-docs`.
 3. **Do you need project coding standards or AI-followable rules for a tech stack?** Use `coding-rules-generator`.
 4. **Do you need design-pattern detection, suggestion, or quality evaluation?** Use `design-patterns`.
-5. **Is the desired result a diagram?** Use a diagram skill.
-6. **Does the diagram need interactive HTML, theme switching, or presentation export?** Use `architecture-diagram`.
-7. **Does the diagram need editable Mermaid or static SVG for documentation?** Use `visualize-diagram`.
+5. **Do you need to collect or fix Pylint issues in Python code?** Use `pylint-fixer`.
+6. **Is the desired result a diagram?** Use a diagram skill.
+7. **Does the diagram need interactive HTML, theme switching, or presentation export?** Use `architecture-diagram`.
+8. **Does the diagram need editable Mermaid or static SVG for documentation?** Use `visualize-diagram`.
 
 If a request needs prose plus a diagram, the documentation skill is primary and the diagram skill is supporting:
 
@@ -787,7 +789,51 @@ Validate the inline SVG before finishing.
 - Route connectors through gaps and mask them behind opaque nodes.
 - Use semantic shapes consistently.
 
-# 10. Combined Workflows
+# 10. `pylint-fixer`
+
+## Purpose
+
+`pylint-fixer` discovers Python files, runs Pylint to collect every issue, and fixes them in source code until the scan is clean or every remaining issue has a concrete blocker.
+
+## Modes
+
+| Mode | Behavior | Use when |
+| --- | --- | --- |
+| `fix` (default) | Collects issues, applies safe fixes, re-scans, and generates before/after reports | You want Pylint issues resolved in code |
+| `collect` | Runs Pylint and creates a structured JSON/Markdown inventory without modifying source | You only need an audit of current issues |
+| `verify` | Compares current scan against a baseline report | You want to verify a previous cleanup pass |
+
+## Step-by-Step Flow
+
+1. **Discovery:** Find target Python files, existing Pylint configuration (`.pylintrc`, `pyproject.toml`, `setup.cfg`), and excluded/generated paths.
+2. **Baseline Collection:** Run `python3 scripts/collect-pylint.py <target> --output artifacts/pylint/baseline.json`.
+3. **Classification & Order:** Sort findings by severity:
+   - Fatal / parse errors first
+   - Errors (`E`)
+   - Warnings (`W`: unused imports, bad exception handling, logging issues)
+   - Conventions (`C`: formatting, docstrings, imports, then safe naming renames)
+   - Refactorings (`R`: helpers, duplication, branch simplification)
+4. **Iterative Fixing:** Fix files one at a time or in small batches, preserving runtime behavior and existing test contracts.
+5. **Re-scan & Verification:** Run `python3 scripts/collect-pylint.py` and `python3 scripts/verify-pylint.py` to ensure no regressions or new symbols.
+6. **Report:** Generate `artifacts/pylint/fix-report.md`.
+
+## Request Template
+
+```text
+Use pylint-fixer in fix mode.
+Target: <path or repository root>.
+Fix all Pylint errors, warnings, refactorings, and conventions.
+Verify that no new issues are introduced and write reports under artifacts/pylint/.
+```
+
+## Validation Commands
+
+```bash
+python3 pylint-fixer/scripts/collect-pylint.py <target> --output artifacts/pylint/current.json
+python3 pylint-fixer/scripts/verify-pylint.py --baseline artifacts/pylint/baseline.json --current artifacts/pylint/current.json
+```
+
+# 11. Combined Workflows
 
 ## Repository Documentation With Diagrams
 
@@ -839,7 +885,17 @@ codebase-documenter or technical-docs → architecture-diagram
 2. Convert the selected system view into polished interactive HTML.
 3. Validate and deliver the presentation artifact.
 
-# 11. Output Conventions
+## Python Lint Cleanup Before Documentation Or PR
+
+```text
+pylint-fixer(fix) → coding-rules-generator or codebase-documenter
+```
+
+1. Collect and fix every Pylint finding in the requested Python path.
+2. Confirm the verify script reports a clean scan.
+3. Optionally generate or refresh coding rules and docs from the cleaned code.
+
+# 12. Output Conventions
 
 Use the requested directory when provided. Otherwise:
 
@@ -849,6 +905,7 @@ artifacts/diagrams/      # Mermaid and SVG
 artifacts/presentations/ # interactive HTML
 RULES.md                 # coding standards at project root
 artifacts/patterns/      # optional design-pattern reports
+artifacts/pylint/        # Pylint baseline, current, and fix reports
 ```
 
 Use lowercase kebab-case filenames:
@@ -861,7 +918,7 @@ platform-architecture.html
 
 Do not overwrite developer-authored files without inspecting them first.
 
-# 12. Evidence and Verification
+# 13. Evidence and Verification
 
 All claims must be grounded in the repository. Use this source order:
 
@@ -917,11 +974,19 @@ Before delivery:
 - Stack context is included.
 - Findings or recommendations are grounded in inspected files.
 
-# 13. Troubleshooting
+### `pylint-fixer`
+
+- Baseline and current collector reports exist.
+- Current total is `0`, or every leftover issue has a blocker.
+- No new Pylint symbols were introduced.
+- Disable comments, if any, name a symbol and a reason.
+- Public APIs and tests were not weakened to silence lint.
+
+# 14. Troubleshooting
 
 ### The request is ambiguous
 
-Ask whether the user needs repository docs, feature docs, editable/static diagrams, or interactive HTML.
+Ask whether the user needs repository docs, feature docs, Pylint cleanup, editable/static diagrams, or interactive HTML.
 
 ### A request mentions an API and a diagram
 
@@ -943,7 +1008,15 @@ Document current implementation behavior and call out the discrepancy.
 
 Reduce scope, split into multiple views, or increase the canvas. Do not shrink labels until they become unreadable.
 
-# 14. Maintainer Checklist
+### Pylint is not installed
+
+Do not install it globally. Report the project-environment install command and stop until Pylint is available.
+
+### Pylint findings look unused but are public APIs
+
+Keep fixtures, route handlers, plugin hooks, and documented public names. Record them as remaining issues only if a true unused-code finding cannot be disproved.
+
+# 15. Maintainer Checklist
 
 When changing a skill:
 
@@ -960,7 +1033,7 @@ When changing a skill:
 6. Run representative Mermaid/SVG validation after diagram changes.
 7. Update this guide whenever a mode, output, trigger, or workflow changes.
 
-# 15. Cheat Sheet
+# 16. Cheat Sheet
 
 ```text
 WHOLE REPOSITORY?       → codebase-documenter
@@ -973,6 +1046,8 @@ CODING STANDARDS?       → coding-rules-generator
 PATTERN DETECTION?      → design-patterns(detect)
 PATTERN SUGGESTIONS?    → design-patterns(suggest)
 PATTERN QUALITY?        → design-patterns(evaluate)
+PYLINT CLEANUP?         → pylint-fixer(fix)
+PYLINT INVENTORY ONLY?  → pylint-fixer(collect)
 EDITABLE MERMAID/SVG?   → visualize-diagram
 INTERACTIVE HTML MAP?   → architecture-diagram
 
@@ -981,5 +1056,6 @@ API DOCS + SEQUENCE     → technical-docs(api) + visualize-diagram
 SCHEMA DOCS + ERD       → technical-docs(schema) + visualize-diagram
 RULES BEFORE CODING     → coding-rules-generator
 REFACTOR WITH PATTERNS  → design-patterns(detect|suggest|evaluate)
+PYTHON LINT CLEANUP     → pylint-fixer
 CLIENT PRESENTATION     → architecture-diagram
 ```

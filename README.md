@@ -1,6 +1,6 @@
 # Agent Architect Toolkit
 
-A collection of specialized, highly portable workflow and documentation skills for AI coding agents. This toolkit extends LLMs with procedural context, templates, and validation scripts to handle codebase onboarding, technical specifications, database/API contracts, coding standards, design pattern analysis, and diagram generation.
+A collection of specialized, highly portable workflow and documentation skills for AI coding agents. This toolkit extends LLMs with procedural context, templates, and validation scripts to handle codebase onboarding, technical specifications, database/API contracts, coding standards, design pattern analysis, Pylint cleanup, and diagram generation.
 
 For complete instructions, decision trees, recommended skill combinations, and troubleshooting guidelines, refer to the [Skills User Guide](./SKILLS-GUIDE.md).
 
@@ -16,6 +16,7 @@ For complete instructions, decision trees, recommended skill combinations, and t
 | **[technical-docs](./skills/technical-docs/)**                 | Feature-level contracts (APIs, CLI references, schemas, and integrations) | Granular, code-grounded Markdown specifications in multiple modes                   |
 | **[coding-rules-generator](./skills/coding-rules-generator/)** | Project coding standards and AI-followable guidelines                     | A root-level `RULES.md` tailored to your specific tech stack                        |
 | **[design-patterns](./skills/design-patterns/)**               | Detect, suggest, and evaluate GoF design patterns in TS/JS codebases      | Markdown refactoring suggestions or detailed JSON quality assessments               |
+| **[pylint-fixer](./skills/pylint-fixer/)**                     | Collect every Pylint issue and fix them until the scan is clean           | In-place Python fixes plus `artifacts/pylint/` baseline and verify reports          |
 
 ---
 
@@ -158,6 +159,9 @@ Once loaded by your agent, trigger the skills using these prompts:
 #### Interactive Architecture Map
 > *"Use architecture-diagram to generate an interactive system overview map."*
 
+#### Pylint Cleanup
+> *"Use pylint-fixer to get all the Pylint issues and fix all of them."*
+
 ---
 
 ## Combined Workflows
@@ -167,6 +171,7 @@ Combine multiple skills for complex engineering tasks:
 *   **Standards + Onboarding:** Use `coding-rules-generator` to define a `RULES.md`, then run `codebase-documenter` to document the codebase according to those rules.
 *   **API Docs + Sequence Diagrams:** Run `technical-docs` in `api` mode and let the agent invoke `visualize-diagram` to generate and embed Mermaid sequence flows directly in the final Markdown.
 *   **Refactoring + Quality Check:** Use `design-patterns` in `detect` or `suggest` mode to plan refactoring, then evaluate SOLID compliance using `evaluate` mode.
+*   **Python Lint Cleanup:** Use `pylint-fixer` to collect every Pylint finding, apply source fixes, and verify the scan is clean before a PR.
 
 ---
 
