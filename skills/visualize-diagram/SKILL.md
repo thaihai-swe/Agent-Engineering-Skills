@@ -1,6 +1,6 @@
 ---
 name: visualize-diagram
-description: Generate Mermaid or static SVG diagrams for embedding in Markdown documentation, specs, plans, and READMEs. Supports flowchart, sequence, state, class, ERD, C4, and custom diagram types. Produces editable `.mmd` files, renderable `.svg` outputs, and structurally correct Mermaid syntax with optional validation.
+description: Generate Mermaid or static SVG diagrams for embedding in Markdown documentation, specs, plans, and READMEs. Supports flowchart, sequence, state, class, ERD, C4, and custom diagram types. Produces editable `.mmd` files, renderable `.svg` outputs, and structurally correct Mermaid syntax with optional validation. Use this skill for documentation-embedded diagrams; use the external `diagram-design` skill (https://github.com/cathrynlavery/diagram-design) for branded, presentation-quality HTML/SVG maps.
 tags: ['visualization', 'diagram', 'mermaid', 'chart', 'svg', 'uml']
 triggers:
   - 'visualize-diagram'
@@ -33,7 +33,7 @@ This skill produces **editable Mermaid syntax** (`.mmd`) and **static SVGs** for
 | "Add a C4 architecture diagram"            | ✅ Yes         |
 | "Draw a UML class diagram"                 | ✅ Yes         |
 | "Embed a diagram in our README"            | ✅ Yes         |
-| "Build a polished interactive HTML map"    | ❌ No → use `architecture-diagram` skill |
+| "Build a polished interactive HTML map"    | ❌ No → use the external `diagram-design` skill |
 
 ## Mode Selection
 

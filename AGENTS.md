@@ -5,7 +5,7 @@ This document provides instructions for contributors and AI agents working on th
 ## Project Structure & Module Organization
 
 The project organizes reusable skills within the `skills/` directory:
-- `skills/<skill-name>/`: Individual, self-contained skill packages (e.g., `skills/architecture-diagram/`).
+- `skills/<skill-name>/`: Individual, self-contained skill packages (e.g., `skills/visualize-diagram/`).
 - `skills/<skill-name>/SKILL.md`: Skill definition and frontmatter.
 - `skills/<skill-name>/README.md`: Instruction manual for the specific skill.
 - `skills/<skill-name>/{references,scripts,templates}/`: Optional resources for execution and validation.

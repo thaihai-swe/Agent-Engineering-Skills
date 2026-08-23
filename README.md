@@ -10,7 +10,6 @@ For complete instructions, decision trees, recommended skill combinations, and t
 
 | Skill                                                          | Primary Job                                                               | Key Outputs                                                                         |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| **[architecture-diagram](./skills/architecture-diagram/)**     | Polished, interactive presentation diagrams and system maps               | Self-contained `.html` wrappers with inline SVGs, theme toggle, and export controls |
 | **[visualize-diagram](./skills/visualize-diagram/)**           | Documentation-embedded diagrams (Flowcharts, ERDs, C4, UML, Sequence)     | Raw editable `.mmd` (Mermaid) syntax or static `.svg` renders                       |
 | **[codebase-documenter](./skills/codebase-documenter/)**       | Large-scale, multi-file repository onboarding documentation               | Comprehensive set: `README.md`, `ARCHITECTURE.md`, `COMPONENTS.md`, etc.            |
 | **[technical-docs](./skills/technical-docs/)**                 | Feature-level contracts (APIs, CLI references, schemas, and integrations) | Granular, code-grounded Markdown specifications in multiple modes                   |
@@ -36,7 +35,6 @@ npx skills add thaihai-swe/Agent-Engineering-Skills --all
 
 ```bash
 npx skills add thaihai-swe/Agent-Engineering-Skills \
-  --skill architecture-diagram \
   --skill technical-docs \
   --skill visualize-diagram
 ```
@@ -141,6 +139,14 @@ npx skills update
 npx skills remove <skill-name>
 ```
 
+### Install recommended companion presentation skill
+
+For high-fidelity, branded HTML/SVG architecture maps, install [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design):
+
+```bash
+npx skills add cathrynlavery/diagram-design --all
+```
+
 ---
 
 ## Basic Invocation Examples
@@ -156,8 +162,11 @@ Once loaded by your agent, trigger the skills using these prompts:
 #### API Endpoint Documentation
 > *"Use technical-docs in api mode to document the user auth endpoints."*
 
-#### Interactive Architecture Map
-> *"Use architecture-diagram to generate an interactive system overview map."*
+#### Documentation Diagram
+> *"Use visualize-diagram to create a mermaid sequence diagram of the auth flow."*
+
+#### Presentation Architecture Map
+Install and use the external [`diagram-design`](https://github.com/cathrynlavery/diagram-design) skill for branded, presentation-quality HTML/SVG maps. Do not use `visualize-diagram` for that job.
 
 #### Pylint Cleanup
 > *"Use pylint-fixer to get all the Pylint issues and fix all of them."*

@@ -27,7 +27,7 @@ Use for:
 - Cross-component or external-service integration flows.
 - Feature-specific developer guides.
 
-Use `codebase-documenter` for repository-wide onboarding and architecture. Use `visualize-diagram` for standalone Mermaid or SVG diagrams. Use `architecture-diagram` only for polished interactive presentation output.
+Use `codebase-documenter` for repository-wide onboarding and architecture. Use `visualize-diagram` for standalone Mermaid or SVG diagrams. Use the external [`diagram-design`](https://github.com/cathrynlavery/diagram-design) skill for branded, presentation-quality HTML/SVG output.
 
 ## Modes
 
