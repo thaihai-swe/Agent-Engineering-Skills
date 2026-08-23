@@ -34,6 +34,7 @@ This skill produces **editable Mermaid syntax** (`.mmd`) and **static SVGs** for
 | "Draw a UML class diagram"                 | ✅ Yes         |
 | "Embed a diagram in our README"            | ✅ Yes         |
 | "Build a polished interactive HTML map"    | ❌ No → use `architecture-diagram` skill |
+| "Build a branded editorial schematic"      | ❌ No → use external `diagram-design` skill |
 
 ## Mode Selection
 

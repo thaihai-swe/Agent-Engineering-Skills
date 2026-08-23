@@ -10,7 +10,7 @@ Use this skill when you explicitly need:
 - Built-in PNG, JPEG, WebP, or SVG export controls.
 - To convert a conceptual layout or existing Mermaid chart into a polished interactive layout.
 
-**Do not use for:** Editable Markdown-embedded diagrams or static images for documentation. Use [visualize-diagram](../visualize-diagram/README.md) instead.
+**Do not use for:** Editable Markdown-embedded diagrams or static images for documentation. Use [visualize-diagram](../visualize-diagram/README.md) instead. For branded editorial HTML/SVG, 39 visual types, or brand-token matching, install and use the external [`diagram-design`](https://github.com/cathrynlavery/diagram-design) skill.
 
 ## Diagram Modes
 

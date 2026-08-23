@@ -25,7 +25,7 @@ Use for:
 - Development, test, deployment, and contribution guides.
 - A full README or multi-page project documentation set.
 
-Use `technical-docs` for one feature's API, CLI, schema, or integration contract. Use `visualize-diagram` when a diagram materially improves the documentation. Use `architecture-diagram` only when the user explicitly requests a polished interactive artifact.
+Use `technical-docs` for one feature's API, CLI, schema, or integration contract. Use `visualize-diagram` when a diagram materially improves the documentation. Use `architecture-diagram` only when the user explicitly requests a polished interactive artifact. Use the external `diagram-design` skill when the user wants branded editorial HTML/SVG.
 
 ## Depth
 

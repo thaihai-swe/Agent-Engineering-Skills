@@ -13,6 +13,7 @@ Generate editable Mermaid diagrams (`.mmd`) and static SVG outputs (`.svg`) for 
 | "Draw a UML class diagram" | ✅ Yes |
 | "Embed a diagram in our README" | ✅ Yes |
 | "Build a polished interactive HTML map" | ❌ No → use [architecture-diagram](../architecture-diagram/README.md) |
+| "Build a branded editorial schematic" | ❌ No → use external [`diagram-design`](https://github.com/cathrynlavery/diagram-design) |
 
 ## Output Modes
 

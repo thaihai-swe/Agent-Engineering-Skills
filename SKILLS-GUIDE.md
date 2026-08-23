@@ -794,6 +794,8 @@ Validate the inline SVG before finishing.
 - Route connectors through gaps and mask them behind opaque nodes.
 - Use semantic shapes consistently.
 
+> **Note on `diagram-design` (External):** When an assignment requires 39 editorial layout grammars, website-extracted brand tokens, or strict 4px grid and 4/10 density budgets, install and invoke external [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) (`npx skills add cathrynlavery/diagram-design --all`).
+
 # 10. `pylint-fixer`
 
 ## Purpose
@@ -890,6 +892,17 @@ codebase-documenter or technical-docs → architecture-diagram
 2. Convert the selected system view into polished interactive HTML.
 3. Validate and deliver the presentation artifact.
 
+## Editorial Brand Schematic
+
+```text
+codebase-documenter or technical-docs → diagram-design
+```
+
+1. Establish accurate facts from source code.
+2. Install the external `diagram-design` skill if it is not already available.
+3. Convert the selected system view into branded editorial HTML/SVG.
+4. Run `diagram-design` self-check before delivering the artifact.
+
 ## Python Lint Cleanup Before Documentation Or PR
 
 ```text
@@ -906,7 +919,7 @@ Use the requested directory when provided. Otherwise:
 
 ```text
 docs/                    # prose documentation
-artifacts/diagrams/      # Mermaid and SVG
+artifacts/diagrams/      # Mermaid, SVG, and editorial HTML
 artifacts/presentations/ # interactive HTML
 RULES.md                 # coding standards at project root
 artifacts/patterns/      # optional design-pattern reports
@@ -967,6 +980,13 @@ Before delivery:
 - Theme/export controls are present when requested.
 - Connectors do not pass through nodes.
 
+### `diagram-design` (external)
+
+- The skill is installed from `cathrynlavery/diagram-design`, not from this repository.
+- The chosen visual type and size preset are explicit.
+- Brand tokens or an explicit default-skin choice are recorded.
+- The generated HTML/SVG passes `self_check.py`.
+
 ### `coding-rules-generator`
 
 - Stack is explicit.
@@ -991,7 +1011,7 @@ Before delivery:
 
 ### The request is ambiguous
 
-Ask whether the user needs repository docs, feature docs, Pylint cleanup, editable/static diagrams, or interactive HTML.
+Ask whether the user needs repository docs, feature docs, Pylint cleanup, editable/static diagrams, interactive HTML, or branded editorial HTML.
 
 ### A request mentions an API and a diagram
 
@@ -1055,6 +1075,7 @@ PYLINT CLEANUP?         → pylint-fixer(fix)
 PYLINT INVENTORY ONLY?  → pylint-fixer(collect)
 EDITABLE MERMAID/SVG?   → visualize-diagram
 INTERACTIVE HTML MAP?   → architecture-diagram
+EDITORIAL BRAND HTML?   → diagram-design (external)
 
 REPO DOCS + DIAGRAM     → codebase-documenter + visualize-diagram
 API DOCS + SEQUENCE     → technical-docs(api) + visualize-diagram
@@ -1063,4 +1084,5 @@ RULES BEFORE CODING     → coding-rules-generator
 REFACTOR WITH PATTERNS  → design-patterns(detect|suggest|evaluate)
 PYTHON LINT CLEANUP     → pylint-fixer
 CLIENT PRESENTATION     → architecture-diagram
+BRANDED EDITORIAL MAP   → diagram-design (external)
 ```

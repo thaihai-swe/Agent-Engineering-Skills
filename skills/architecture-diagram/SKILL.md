@@ -26,7 +26,7 @@ Use this skill when the user explicitly needs:
 - A client-facing system, infrastructure, security, workflow, or data-flow visual.
 - A conversion from Mermaid into a more polished interactive layout.
 
-Use `visualize-diagram` instead when the user wants editable Mermaid, a Markdown-embedded diagram, or a static SVG without the interactive HTML wrapper.
+Use `visualize-diagram` instead when the user wants editable Mermaid, a Markdown-embedded diagram, or a static SVG without the interactive HTML wrapper. Use the external `diagram-design` skill (`cathrynlavery/diagram-design`) when the user wants branded editorial HTML/SVG, 39 visual types, or brand-token matching.
 
 ## Diagram Modes
 
