@@ -10,6 +10,7 @@ For complete instructions, decision trees, recommended skill combinations, and t
 
 | Skill                                                          | Primary Job                                                               | Key Outputs                                                                         |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| **[architecture-diagram](./skills/architecture-diagram/)**     | Polished, interactive presentation diagrams and system maps               | Self-contained `.html` wrappers with inline SVGs, theme toggle, and export controls |
 | **[visualize-diagram](./skills/visualize-diagram/)**           | Documentation-embedded diagrams (Flowcharts, ERDs, C4, UML, Sequence)     | Raw editable `.mmd` (Mermaid) syntax or static `.svg` renders                       |
 | **[codebase-documenter](./skills/codebase-documenter/)**       | Large-scale, multi-file repository onboarding documentation               | Comprehensive set: `README.md`, `ARCHITECTURE.md`, `COMPONENTS.md`, etc.            |
 | **[technical-docs](./skills/technical-docs/)**                 | Feature-level contracts (APIs, CLI references, schemas, and integrations) | Granular, code-grounded Markdown specifications in multiple modes                   |
@@ -35,6 +36,7 @@ npx skills add thaihai-swe/Agent-Engineering-Skills --all
 
 ```bash
 npx skills add thaihai-swe/Agent-Engineering-Skills \
+  --skill architecture-diagram \
   --skill technical-docs \
   --skill visualize-diagram
 ```
@@ -139,14 +141,6 @@ npx skills update
 npx skills remove <skill-name>
 ```
 
-### Install recommended companion presentation skill
-
-For high-fidelity, branded HTML/SVG architecture maps, install [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design):
-
-```bash
-npx skills add cathrynlavery/diagram-design --all
-```
-
 ---
 
 ## Basic Invocation Examples
@@ -162,14 +156,29 @@ Once loaded by your agent, trigger the skills using these prompts:
 #### API Endpoint Documentation
 > *"Use technical-docs in api mode to document the user auth endpoints."*
 
-#### Documentation Diagram
-> *"Use visualize-diagram to create a mermaid sequence diagram of the auth flow."*
-
-#### Presentation Architecture Map
-Install and use the external [`diagram-design`](https://github.com/cathrynlavery/diagram-design) skill for branded, presentation-quality HTML/SVG maps. Do not use `visualize-diagram` for that job.
+#### Interactive Architecture Map
+> *"Use architecture-diagram to generate an interactive system overview map."*
 
 #### Pylint Cleanup
 > *"Use pylint-fixer to get all the Pylint issues and fix all of them."*
+
+---
+
+## External Integrations & Complementary Skills
+
+The Agent Architect Toolkit is designed to pair seamlessly with specialized external skills:
+
+### Editorial Diagrams with `diagram-design`
+For high-density, publication-grade editorial schematics (e.g. flywheels, quadrant matrices, Wardley maps, or database schemas aligned to brand tokens), integrate [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design):
+
+```bash
+# Install via skills CLI alongside this repository:
+npx skills add cathrynlavery/diagram-design --all
+```
+
+* **`visualize-diagram` (In-repo):** Use for editable Mermaid syntax (`.mmd`) and static SVGs directly embedded in Markdown documentation.
+* **`architecture-diagram` (In-repo):** Use for self-contained interactive browser maps with dynamic theme switching and raster export controls.
+* **`diagram-design` (External):** Use for editorial, publication-ready HTML/SVG diagrams adhering to a 39-type visual taxonomy and strict density rules.
 
 ---
 
@@ -179,6 +188,8 @@ Combine multiple skills for complex engineering tasks:
 
 *   **Standards + Onboarding:** Use `coding-rules-generator` to define a `RULES.md`, then run `codebase-documenter` to document the codebase according to those rules.
 *   **API Docs + Sequence Diagrams:** Run `technical-docs` in `api` mode and let the agent invoke `visualize-diagram` to generate and embed Mermaid sequence flows directly in the final Markdown.
+*   **Client Presentation + Interactive Map:** Use `codebase-documenter` or `technical-docs` to establish facts, then `architecture-diagram` for a theme-switchable HTML map.
+*   **Editorial Brand Schematics:** Use `technical-docs` or `codebase-documenter` to extract system boundaries, then invoke external `diagram-design` to render brand-tokenized editorial diagrams.
 *   **Refactoring + Quality Check:** Use `design-patterns` in `detect` or `suggest` mode to plan refactoring, then evaluate SOLID compliance using `evaluate` mode.
 *   **Python Lint Cleanup:** Use `pylint-fixer` to collect every Pylint finding, apply source fixes, and verify the scan is clean before a PR.
 

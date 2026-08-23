@@ -41,14 +41,6 @@ npx skills add https://github.com/thaihai-swe/Agent-Engineering-Skills --all
 npx skills add ./Agent-Engineering-Skills --all
 ```
 
-### Install the recommended presentation companion
-
-This toolkit does not ship a presentation-diagram skill. Install [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) when you need branded HTML/SVG maps:
-
-```bash
-npx skills add cathrynlavery/diagram-design --all
-```
-
 ### Manage installed skills
 
 ```bash
@@ -68,8 +60,11 @@ npx skills remove
 | `design-patterns`        | Pattern analysis        | You need GoF pattern detection, suggestion, or evaluation     | JSON or Markdown report |
 | `pylint-fixer`           | Python lint cleanup     | You need to collect and fix every Pylint issue in a path      | Clean source + reports  |
 | `visualize-diagram`      | Documentation diagrams  | You need editable Mermaid or static SVG                       | `.mmd` or `.svg`        |
+| `architecture-diagram`   | Presentation diagrams   | You need polished interactive HTML with inline SVG            | Self-contained `.html`  |
 
-The old `mermaid-diagram` skill is retired. Use `visualize-diagram` for Mermaid. The old `architecture-diagram` skill is also retired; use the external [`diagram-design`](https://github.com/cathrynlavery/diagram-design) skill for branded presentation HTML/SVG.
+The old `mermaid-diagram` skill is retired. Use `visualize-diagram` for Mermaid.
+
+`diagram-design` is not shipped in this repository. Install it separately from [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) when you need branded editorial HTML/SVG.
 
 ## 2. Selection Algorithm
 
@@ -81,15 +76,17 @@ Ask these questions in order:
 4. **Do you need design-pattern detection, suggestion, or quality evaluation?** Use `design-patterns`.
 5. **Do you need to collect or fix Pylint issues in Python code?** Use `pylint-fixer`.
 6. **Is the desired result a diagram?** Use a diagram skill.
-7. **Does the diagram need branded, presentation-quality HTML/SVG?** Use the external [`diagram-design`](https://github.com/cathrynlavery/diagram-design) skill, not a skill from this toolkit.
-8. **Does the diagram need editable Mermaid or static SVG for documentation?** Use `visualize-diagram`.
+7. **Does the diagram need branded editorial HTML/SVG, 39 visual types, or brand-token matching?** Use the external `diagram-design` skill.
+8. **Does the diagram need interactive HTML, theme switching, or presentation export?** Use `architecture-diagram`.
+9. **Does the diagram need editable Mermaid or static SVG for documentation?** Use `visualize-diagram`.
 
 If a request needs prose plus a diagram, the documentation skill is primary and the diagram skill is supporting:
 
 ```text
 Repository docs + editable diagram: codebase-documenter + visualize-diagram
 Feature/API docs + sequence diagram: technical-docs + visualize-diagram
-Client presentation + accurate system facts: technical-docs or codebase-documenter + external diagram-design
+Client presentation + accurate system facts: technical-docs or codebase-documenter + architecture-diagram
+Editorial brand schematic: technical-docs or codebase-documenter + diagram-design
 ```
 
 ## 3. How To Write A Good Request
@@ -101,7 +98,7 @@ Include these details whenever possible:
 - **Scope:** files, directories, routes, services, tables, or workflows to include.
 - **Depth:** quick, moderate, or deep for repository documentation.
 - **Mode:** `api`, `flow`, `schema`, or `cli` for `technical-docs`.
-- **Format:** Markdown, Mermaid, SVG, or interactive HTML.
+- **Format:** Markdown, Mermaid, SVG, interactive HTML, or editorial HTML.
 - **Output root:** where generated files should be written.
 - **Constraints:** version, style, privacy boundaries, or required examples.
 
@@ -127,8 +124,9 @@ A request can omit details that are discoverable from the repository. The skill 
 
 - A single API contract: use `technical-docs` in `api` mode.
 - A single database migration: use `technical-docs` in `schema` mode.
-- A standalone documentation diagram: use `visualize-diagram`.
-- A branded presentation HTML/SVG map: use the external [`diagram-design`](https://github.com/cathrynlavery/diagram-design) skill.
+- A standalone diagram: use `visualize-diagram`.
+- A polished interactive presentation: use `architecture-diagram`.
+- A branded editorial schematic: use the external `diagram-design` skill.
 
 ## Depth Options
 
@@ -683,8 +681,8 @@ design-patterns(suggest) → technical-docs(flow)
 coding-rules-generator → design-patterns(suggest)
   Establish project rules, then recommend pattern-level improvements.
 
-design-patterns(evaluate) → external diagram-design
-  Present a branded before/after architecture view after a pattern decision.
+design-patterns(evaluate) → architecture-diagram
+  Present a polished before/after architecture view after a pattern decision.
 ```
 
 # 8. `visualize-diagram`
@@ -746,9 +744,57 @@ python3 visualize-diagram/scripts/render_mermaid.py path/to/diagram.mmd path/to/
 
 The renderer requires Mermaid CLI (`mmdc`). Structural validation can still succeed when `mmdc` is unavailable.
 
-Use `visualize-diagram` only for documentation-embedded Mermaid and static SVG. For branded, presentation-quality HTML/SVG maps, install and use the external [`diagram-design`](https://github.com/cathrynlavery/diagram-design) skill.
+# 9. `architecture-diagram`
 
-# 9. `pylint-fixer`
+## Purpose
+
+`architecture-diagram` creates polished, self-contained HTML diagrams for presentations, client deliverables, and browser viewing.
+
+## Diagram Modes
+
+| Mode           | Use for                                                     |
+| -------------- | ----------------------------------------------------------- |
+| `architecture` | Services, cloud, databases, networking, security boundaries |
+| `workflow`     | Processes, approvals, CI/CD, runbooks, swimlanes            |
+| `sequence`     | API calls and request/response interactions                 |
+| `data-flow`    | Pipelines, ETL/ELT, lineage, PII paths                      |
+| `lifecycle`    | States and status transitions                               |
+
+## Step-by-Step Flow
+
+1. Confirm that presentation-quality interactive HTML is actually needed.
+2. Choose the diagram mode.
+3. Extract nodes, boundaries, relationships, direction, and labels.
+4. Load `architecture-diagram/templates/diagram-skeleton.html`.
+5. Use the layout guidance and semantic SVG patterns.
+6. Place arrows before nodes in SVG painter order.
+7. Bind colors to CSS variables for theme switching.
+8. Assemble a complete self-contained HTML file.
+9. Validate the inline SVG.
+10. Report the absolute `.html` path and any unverified export behavior.
+
+## Request Template
+
+```text
+Use architecture-diagram in <architecture/workflow/sequence/data-flow/lifecycle> mode.
+Create a polished interactive diagram for <subject>.
+Audience: <audience>.
+Include: <components/steps>, boundaries, relationships, and labels.
+Use dark/light theme switching and local export controls.
+Save the self-contained HTML under artifacts/diagrams/.
+Validate the inline SVG before finishing.
+```
+
+## Design Rules
+
+- Use system fonts only.
+- Keep the HTML self-contained.
+- Use CSS variables instead of hardcoded element colors.
+- Keep labels short and increase canvas size rather than compressing content.
+- Route connectors through gaps and mask them behind opaque nodes.
+- Use semantic shapes consistently.
+
+# 10. `pylint-fixer`
 
 ## Purpose
 
@@ -792,7 +838,7 @@ python3 pylint-fixer/scripts/collect-pylint.py <target> --output artifacts/pylin
 python3 pylint-fixer/scripts/verify-pylint.py --baseline artifacts/pylint/baseline.json --current artifacts/pylint/current.json
 ```
 
-# 10. Combined Workflows
+# 11. Combined Workflows
 
 ## Repository Documentation With Diagrams
 
@@ -837,12 +883,12 @@ technical-docs(flow) → visualize-diagram(flowchart) → technical-docs verific
 ## Client Architecture Presentation
 
 ```text
-codebase-documenter or technical-docs → external diagram-design
+codebase-documenter or technical-docs → architecture-diagram
 ```
 
 1. Establish accurate facts from source code.
-2. Convert the selected system view with the external [`diagram-design`](https://github.com/cathrynlavery/diagram-design) skill.
-3. Deliver the branded HTML/SVG presentation artifact. Do not use `visualize-diagram` for this output.
+2. Convert the selected system view into polished interactive HTML.
+3. Validate and deliver the presentation artifact.
 
 ## Python Lint Cleanup Before Documentation Or PR
 
@@ -854,7 +900,7 @@ pylint-fixer(fix) → coding-rules-generator or codebase-documenter
 2. Confirm the verify script reports a clean scan.
 3. Optionally generate or refresh coding rules and docs from the cleaned code.
 
-# 11. Output Conventions
+# 12. Output Conventions
 
 Use the requested directory when provided. Otherwise:
 
@@ -877,7 +923,7 @@ platform-architecture.html
 
 Do not overwrite developer-authored files without inspecting them first.
 
-# 12. Evidence and Verification
+# 13. Evidence and Verification
 
 All claims must be grounded in the repository. Use this source order:
 
@@ -914,6 +960,13 @@ Before delivery:
 - Nodes and relationships are meaningful.
 - Mermaid or SVG validation passes.
 
+### `architecture-diagram`
+
+- HTML is self-contained.
+- SVG is inline and valid.
+- Theme/export controls are present when requested.
+- Connectors do not pass through nodes.
+
 ### `coding-rules-generator`
 
 - Stack is explicit.
@@ -934,11 +987,11 @@ Before delivery:
 - Disable comments, if any, name a symbol and a reason.
 - Public APIs and tests were not weakened to silence lint.
 
-# 13. Troubleshooting
+# 14. Troubleshooting
 
 ### The request is ambiguous
 
-Ask whether the user needs repository docs, feature docs, Pylint cleanup, or editable/static documentation diagrams. For branded presentation HTML/SVG maps, direct them to external `diagram-design`.
+Ask whether the user needs repository docs, feature docs, Pylint cleanup, editable/static diagrams, or interactive HTML.
 
 ### A request mentions an API and a diagram
 
@@ -968,7 +1021,7 @@ Do not install it globally. Report the project-environment install command and s
 
 Keep fixtures, route handlers, plugin hooks, and documented public names. Record them as remaining issues only if a true unused-code finding cannot be disproved.
 
-# 14. Maintainer Checklist
+# 15. Maintainer Checklist
 
 When changing a skill:
 
@@ -985,7 +1038,7 @@ When changing a skill:
 6. Run representative Mermaid/SVG validation after diagram changes.
 7. Update this guide whenever a mode, output, trigger, or workflow changes.
 
-# 15. Cheat Sheet
+# 16. Cheat Sheet
 
 ```text
 WHOLE REPOSITORY?       → codebase-documenter
@@ -1001,7 +1054,7 @@ PATTERN QUALITY?        → design-patterns(evaluate)
 PYLINT CLEANUP?         → pylint-fixer(fix)
 PYLINT INVENTORY ONLY?  → pylint-fixer(collect)
 EDITABLE MERMAID/SVG?   → visualize-diagram
-BRANDED PRESENTATION?   → external diagram-design
+INTERACTIVE HTML MAP?   → architecture-diagram
 
 REPO DOCS + DIAGRAM     → codebase-documenter + visualize-diagram
 API DOCS + SEQUENCE     → technical-docs(api) + visualize-diagram
@@ -1009,5 +1062,5 @@ SCHEMA DOCS + ERD       → technical-docs(schema) + visualize-diagram
 RULES BEFORE CODING     → coding-rules-generator
 REFACTOR WITH PATTERNS  → design-patterns(detect|suggest|evaluate)
 PYTHON LINT CLEANUP     → pylint-fixer
-CLIENT PRESENTATION     → external diagram-design
+CLIENT PRESENTATION     → architecture-diagram
 ```
