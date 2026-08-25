@@ -17,6 +17,7 @@ For complete instructions, decision trees, recommended skill combinations, and t
 | **[coding-rules-generator](./skills/coding-rules-generator/)** | Project coding standards and AI-followable guidelines                     | A root-level `RULES.md` tailored to your specific tech stack                        |
 | **[design-patterns](./skills/design-patterns/)**               | Detect, suggest, and evaluate GoF design patterns in TS/JS codebases      | Markdown refactoring suggestions or detailed JSON quality assessments               |
 | **[pylint-fixer](./skills/pylint-fixer/)**                     | Collect every Pylint issue and fix them until the scan is clean           | In-place Python fixes plus `artifacts/pylint/` baseline and verify reports          |
+| **[prompt-optimizer](./skills/prompt-optimizer/)**             | Rewrite and improve system, user, and image prompts                      | Optimized prompt assets with templates, iteration, and evaluation rubrics           |
 
 ---
 

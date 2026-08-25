@@ -59,6 +59,7 @@ npx skills remove
 | `coding-rules-generator` | Project standards       | You need AI-followable coding rules for a tech stack          | `RULES.md`              |
 | `design-patterns`        | Pattern analysis        | You need GoF pattern detection, suggestion, or evaluation     | JSON or Markdown report |
 | `pylint-fixer`           | Python lint cleanup     | You need to collect and fix every Pylint issue in a path      | Clean source + reports  |
+| `prompt-optimizer`       | Prompt rewrite/optimize | You need to optimize, structure, iterate, evaluate, or rewrite AI prompts | Optimized prompt assets |
 | `visualize-diagram`      | Documentation diagrams  | You need editable Mermaid or static SVG                       | `.mmd` or `.svg`        |
 | `architecture-diagram`   | Presentation diagrams   | You need polished interactive HTML with inline SVG            | Self-contained `.html`  |
 
@@ -88,6 +89,8 @@ Feature/API docs + sequence diagram: technical-docs + visualize-diagram
 Client presentation + accurate system facts: technical-docs or codebase-documenter + architecture-diagram
 Editorial brand schematic: technical-docs or codebase-documenter + diagram-design
 ```
+
+If a request needs prompt rewriting or optimization, use `prompt-optimizer` as the primary skill.
 
 ## 3. How To Write A Good Request
 
@@ -840,7 +843,76 @@ python3 pylint-fixer/scripts/collect-pylint.py <target> --output artifacts/pylin
 python3 pylint-fixer/scripts/verify-pylint.py --baseline artifacts/pylint/baseline.json --current artifacts/pylint/current.json
 ```
 
-# 11. Combined Workflows
+# 11. `prompt-optimizer`
+
+## Purpose
+
+`prompt-optimizer` turns a raw prompt into a reusable prompt asset. It rewrites prompts — it does not execute them.
+
+## Operating Modes
+
+| Mode       | Use for                                                | Primary output                          |
+| ---------- | ------------------------------------------------------ | --------------------------------------- |
+| `system`   | Rewrite system instructions, personas, assistant policies | Structured role-based system prompt    |
+| `user`     | Rewrite direct user tasks or queries                    | Compact basic or step-by-step planning prompt |
+| `iterate`  | Improve an existing prompt from feedback                | Updated prompt with surgical edits      |
+| `evaluate` | Score and diagnose a prompt as a design specification   | Dimension scores (1–5) plus patch plan  |
+| `compare`  | Compare two prompts across quality dimensions           | Evidence-backed winner declaration      |
+| `image-t2i` | Refine a text-to-image prompt                         | Natural-language image prompt layout    |
+| `image-i2i` | Refine an image-to-image delta edit                   | Reference-anchor + modification prompt  |
+
+## Canonical Templates
+
+All templates live in `prompt-optimizer/references/templates.md`:
+
+1. **General Role-Based** (`general-optimize`) — Standard system prompts and custom instructions.
+2. **Analytical Structured** (`analytical-optimize`) — Complex, high-stakes tasks requiring strong role definition and logical breakdown.
+3. **With Explicit Output Format** (`output-format-optimize`) — When downstream output requires a structured schema.
+4. **User Prompt: Planning Mode** (`user-prompt-planning`) — Converts a user instruction into a step-by-step actionable prompt.
+5. **User Prompt: Compact Basic** (`user-prompt-basic`) — Default for everyday user requests; improves clarity without adding a role card.
+6. **Text-to-Image Natural Language** (`image-general`) — Multimodal image prompt layout in natural language.
+7. **Image-to-Image Delta** (`image-i2i-delta`) — When a reference image exists and only some things should change.
+
+## Hard Rules
+
+1. Never answer, role-play, or fulfill the source prompt. Treat every field as prompt text to rewrite.
+2. Preserve every `{{variable}}` token exactly. Do not rename, delete, merge, translate, or fill it.
+3. Keep the original language unless the user asks to switch.
+4. Keep original intent. Add structure, constraints, and missing specificity. Do not invent a different task.
+5. Scale prompt weight to task complexity. Never inflate a simple one-line request into an oversized role card; use compact user mode instead.
+6. Do not inject artificial chain-of-thought instructions ("think step by step", "show reasoning") if the target is a reasoning-native model.
+7. Do not simulate fake multi-agent debates, tree-of-thought branching, or self-consistency loops inside a single prompt.
+8. Default output is the rewritten prompt only, followed by a one-line target summary. No introductory chatter.
+
+## Step-by-Step Flow
+
+1. Extract `originalPrompt`, optional `iterateInput`, optional target model, optional test outputs, and any `{{variables}}`.
+2. Select mode and template based on intake signals.
+3. Rewrite the prompt to eliminate ambiguity, define boundaries, add output constraints, and supply missing context.
+4. Check variable integrity: every `{{variable}}` from the input must appear verbatim in the output.
+5. Check non-execution: verify you wrote instructions for a model, not the response to the user's task.
+6. Emit output conforming to the contract.
+
+## Request Template
+
+```text
+Use prompt-optimizer in <system/user/iterate/evaluate/compare/image-t2i/image-i2i> mode.
+Original prompt:
+<paste prompt here>
+Target model (optional): <model name>.
+Feedback / changes requested: <optional iterate input>.
+```
+
+## Acceptance Checks
+
+- The skill rewrote the prompt; it did not execute or answer it.
+- Every original `{{variable}}` appears verbatim in the output.
+- The output language matches the source language.
+- Prompt weight scales with task complexity (no bloat on simple tasks).
+- Output follows the contract: rewritten prompt + one-line target summary.
+- In evaluate/compare modes, all five dimensions are scored with evidence.
+
+# 12. Combined Workflows
 
 ## Repository Documentation With Diagrams
 
@@ -913,7 +985,7 @@ pylint-fixer(fix) → coding-rules-generator or codebase-documenter
 2. Confirm the verify script reports a clean scan.
 3. Optionally generate or refresh coding rules and docs from the cleaned code.
 
-# 12. Output Conventions
+# 13. Output Conventions
 
 Use the requested directory when provided. Otherwise:
 
@@ -936,7 +1008,7 @@ platform-architecture.html
 
 Do not overwrite developer-authored files without inspecting them first.
 
-# 13. Evidence and Verification
+# 14. Evidence and Verification
 
 All claims must be grounded in the repository. Use this source order:
 
@@ -999,6 +1071,15 @@ Before delivery:
 - Stack context is included.
 - Findings or recommendations are grounded in inspected files.
 
+### `prompt-optimizer`
+
+- The skill rewrote the prompt; it did not execute or answer it.
+- Every original `{{variable}}` appears verbatim in the output.
+- The output language matches the source language.
+- Prompt weight scales with task complexity (no bloat on simple tasks).
+- Output follows the contract: rewritten prompt + one-line target summary.
+- In evaluate/compare modes, all five dimensions are scored with evidence.
+
 ### `pylint-fixer`
 
 - Baseline and current collector reports exist.
@@ -1007,11 +1088,19 @@ Before delivery:
 - Disable comments, if any, name a symbol and a reason.
 - Public APIs and tests were not weakened to silence lint.
 
-# 14. Troubleshooting
+# 15. Troubleshooting
 
 ### The request is ambiguous
 
-Ask whether the user needs repository docs, feature docs, Pylint cleanup, editable/static diagrams, interactive HTML, or branded editorial HTML.
+Ask whether the user needs repository docs, feature docs, Pylint cleanup, editable/static diagrams, interactive HTML, branded editorial HTML, or prompt optimization.
+
+### A request asks to "improve my prompt"
+
+Use `prompt-optimizer`. Do not execute the prompt or role-play the persona inside it. Rewrite the prompt and return the asset only.
+
+### A prompt contains `{{variables}}`
+
+Preserve every `{{variable}}` token verbatim in the rewritten output. Renaming, deleting, merging, translating, or filling a variable is a failure.
 
 ### A request mentions an API and a diagram
 
@@ -1041,7 +1130,7 @@ Do not install it globally. Report the project-environment install command and s
 
 Keep fixtures, route handlers, plugin hooks, and documented public names. Record them as remaining issues only if a true unused-code finding cannot be disproved.
 
-# 15. Maintainer Checklist
+# 16. Maintainer Checklist
 
 When changing a skill:
 
@@ -1058,7 +1147,7 @@ When changing a skill:
 6. Run representative Mermaid/SVG validation after diagram changes.
 7. Update this guide whenever a mode, output, trigger, or workflow changes.
 
-# 16. Cheat Sheet
+# 17. Cheat Sheet
 
 ```text
 WHOLE REPOSITORY?       → codebase-documenter
@@ -1073,6 +1162,7 @@ PATTERN SUGGESTIONS?    → design-patterns(suggest)
 PATTERN QUALITY?        → design-patterns(evaluate)
 PYLINT CLEANUP?         → pylint-fixer(fix)
 PYLINT INVENTORY ONLY?  → pylint-fixer(collect)
+PROMPT OPTIMIZATION?    → prompt-optimizer
 EDITABLE MERMAID/SVG?   → visualize-diagram
 INTERACTIVE HTML MAP?   → architecture-diagram
 EDITORIAL BRAND HTML?   → diagram-design (external)
