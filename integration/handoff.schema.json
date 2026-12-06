@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Engineering Skills handoff v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "skill", "scope", "revision", "mode", "authorization", "outcome", "artifacts", "checks", "limitations"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "skill": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "scope": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "revision": {"type": "string", "minLength": 1},
+    "mode": {"type": "string", "minLength": 1},
+    "authorization": {"enum": ["read-only", "artifact-only", "host-authorized"]},
+    "outcome": {"enum": ["report-only", "verified", "partial", "blocked", "rollback-required"]},
+    "artifacts": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["path", "owner", "state"], "properties": {"path": {"type": "string", "minLength": 1}, "owner": {"type": "string", "minLength": 1}, "state": {"enum": ["proposed", "created", "updated", "unchanged"]}}}},
+    "checks": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "required", "status", "evidence"], "properties": {"id": {"type": "string", "minLength": 1}, "required": {"type": "boolean"}, "status": {"enum": ["pass", "fail", "not-run", "blocked"]}, "evidence": {"type": "string", "minLength": 1}}}},
+    "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  }
+}

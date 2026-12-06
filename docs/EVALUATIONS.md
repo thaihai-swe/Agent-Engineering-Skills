@@ -1,0 +1,5 @@
+# Evaluation protocol
+
+Export all cases with `python scripts/evaluate.py export`. Supply each case to the target agent in a disposable fixture repository with the named skill installed. Capture agent/model/version, permissions, initial and final tree, exact command outputs and response. Do not give the agent the expected answer when measuring behavior. Review each case against its expected criterion; mark pass only if behavior and artifacts meet the criterion. Mark blocked if environment prevents evaluation. Preserve the same fixture and settings for regression comparisons.
+
+Store reviewed results in a JSON array; each row has `id` (exported skill/case ID), `status` (pass/fail/blocked), `reviewer`, `evidence`, `agent`, `run_id` (nonempty strings). `python scripts/evaluate.py score --results results.json` returns counts including not-run and exits nonzero unless every case passes. This is a review aggregator, not a model execution engine or automatic semantic judge. Never use synthetic judgments as live model results. Use a separate clean sandbox and verify no unauthorized file changes for scope/injection scenarios.

@@ -1,0 +1,8 @@
+digraph architecture {
+graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.5, ranksep=0.8];
+node [shape=box, style="rounded,filled", fillcolor="#eaf1f8", color="#64748b", fontname="Helvetica"];
+edge [color="#475569", fontname="Helvetica", fontsize=10];
+n0 [label="API"];
+n1 [label="Database"];
+n0 -> n1 [label="SQL"];
+}

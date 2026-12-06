@@ -1,75 +1,34 @@
 ---
 name: technical-docs
-description: Generate feature-level technical documentation for APIs, CLI commands, schemas, migrations, state transitions, and complex integrations. Use when the request concerns a specific feature or public contract rather than the whole repository.
-tags: ['docs', 'technical', 'api', 'schema', 'cli', 'integration']
-triggers:
-  - 'technical docs'
-  - 'api documentation'
-  - 'document this endpoint'
-  - 'document the CLI'
-  - 'document a schema'
-  - 'document a migration'
-  - 'document an integration flow'
-  - 'write a developer guide for this feature'
+description: Document API, CLI, schema, event and integration contracts. Use when the user requests this capability; default to read-only assessment unless changes are explicitly authorized.
+metadata:
+  version: "3.0.0"
 ---
-
 # Technical Docs
 
-Generate targeted, durable Markdown documentation for one feature, interface, or integration. Ground every contract in implementation and tests.
+## Scope and activation
+Use for: document api, cli, schema, event and integration contracts. Do not activate for unrelated requests. Modes: api, cli, schema, flow, event, configuration. Default to the first mode. An explicit request to create a named report authorizes that report only, not edits to source or configuration.
 
-## When To Use
-
-Use for:
-
-- REST, GraphQL, gRPC, library, or CLI contracts.
-- Request/response schemas and validation behavior.
-- Database migrations and lifecycle/state transitions.
-- Cross-component or external-service integration flows.
-- Feature-specific developer guides.
-
-Use `codebase-documenter` for repository-wide onboarding and architecture. Use `visualize-diagram` for standalone Mermaid or SVG diagrams. Use `architecture-diagram` only for polished interactive presentation output. Use the external `diagram-design` skill for branded editorial HTML/SVG.
-
-## Modes
-
-- `api`: routes, authentication, inputs, processing, responses, errors, side effects, dependencies.
-- `flow`: triggers, entry points, orchestration, data/event handoffs, failure paths.
-- `schema`: tables, fields, relationships, constraints, migrations, lifecycle implications.
-- `cli`: commands, arguments, options, environment variables, examples, exit behavior.
-
-Select the mode that matches the primary contract; combine modes only when the feature genuinely requires it.
-
-## Source-of-Truth Precedence
-
-1. Current implementation and validation logic.
-2. Tests and executable configuration.
-3. API/schema specifications and migration files.
-4. Existing documentation and plans.
-
-When sources conflict, document the implemented behavior and call out the discrepancy.
+## Inputs
+- Target repository or bounded component; requested mode and output location.
+- Relevant evidence: routes, schemas, serializers, migrations, handlers, integration tests.
+- Existing instructions, protected paths, approval boundaries and available tools.
 
 ## Workflow
+1. Read applicable repository instructions. Establish scope, revision if available, and current changes; do not reset user work.
+2. Follow [the playbook](references/playbook.md) for domain-specific analysis.
+3. Record findings with file/symbol or command-result references and distinguish observed, inferred and unknown facts.
+4. Before source changes, obtain or identify explicit authorization for the scope, capture baseline checks, and plan reversible changes. Stop if baseline is unavailable or failing unless separately authorized to investigate it.
+5. Verify the result using the gate below. Use [the report template](assets/report.md). Report missing evidence and checks honestly.
 
-1. Scope the feature, audience, version, and included interfaces.
-2. Inspect implementation, route/command registration, validators, serializers, tests, migrations, and integrations.
-3. Select the appropriate template under `references/`.
-4. Write concrete examples that match actual validation and response behavior.
-5. Add a Mermaid flow, sequence, ERD, or state diagram through `visualize-diagram` when useful.
-6. Verify symbols, paths, statuses, payloads, constraints, error cases, and side effects.
-7. List only unresolved questions that affect correctness or reader trust.
+## Outputs
+Contract specification with examples, error cases, source references and open questions. Default to a response or a new scoped artifact; never overwrite an existing artifact without authorization.
 
-## Output Contract
+## Verification gate
+Each field and error maps to implementation or approved requirement; examples contain no secrets; speculative contracts labeled.
 
-- Use Markdown unless another format is requested.
-- Save to the user-specified output root, or `docs/` by default.
-- Use `references/api-document-template.md` for `api` mode.
-- Use `references/flow-document-template.md` for `flow` mode.
-- Prefer concise tables and valid code blocks over screenshots.
-- Do not use generic placeholders or invented payloads.
+## Handoff and failure
+State scope, changes, verification commands and results, blockers, residual risks and next owner. Do not claim success when required checks are missing. Optional peer skills may be used if installed; otherwise complete the bounded task independently. No external uploads, deployment, dependency installation or destructive commands without explicit permission.
 
-## Verification
-
-- Confirm every referenced symbol exists.
-- Confirm payload examples satisfy current validation.
-- Confirm status codes, error shapes, limits, and authentication requirements.
-- Confirm migrations and schema descriptions match the current files.
-- Validate any included Mermaid or SVG artifact with `visualize-diagram` scripts.
+## Advanced execution reference
+Load [advanced methodology](references/advanced.md) for nontrivial work and [evidence contract](assets/evidence-contract.md) before handoff. These supplement, not replace, the existing workflow and authorization gates.

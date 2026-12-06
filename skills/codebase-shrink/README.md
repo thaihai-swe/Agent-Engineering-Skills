@@ -1,4 +1,4 @@
-# codebase-shrink · v1.0.0
+# codebase-shrink · v3.0.0
 
 A portable engineering skill inspired by EL4CTEO's [shrink-anything](https://github.com/EL4CTEO/shrink-anything). Independent instructions and read-only Python helpers; no upstream implementation bundled, no automatic deletion engine. Designed for a Corebase DevFlow-style risk-based engineering workflow, without requiring that toolkit.
 
@@ -34,3 +34,6 @@ The comparison helper requires exact check IDs and test identities. When the rea
 ## Design and limitations
 
 Original skill content, based on the workflow idea in the upstream MIT repository, not a fork. No license selected for this package; choose distribution terms before publishing. Agent Skills specification: https://agentskills.io/specification. No integration with a particular agent runtime or current DevFlow installer has been tested. No production repository was modified.
+
+## v3 advanced guidance
+See [advanced methodology](references/advanced.md) and [evidence contract](assets/evidence-contract.md). Domain outputs: Candidate ledger; before/after metrics; regression evidence; restoration record. Evaluation cases are unexecuted model fixtures.

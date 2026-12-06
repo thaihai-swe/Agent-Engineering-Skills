@@ -1,78 +1,36 @@
 ---
 name: codebase-documenter
-description: Generate repository-level documentation for onboarding and maintenance, including project purpose, architecture, components, setup, development, deployment, testing, and contribution guidance. Use for whole-codebase documentation, not a single API or feature contract.
-tags: ['docs', 'codebase', 'architecture', 'onboarding', 'readme']
-triggers:
-  - 'document this repository'
-  - 'document the codebase'
-  - 'create onboarding docs'
-  - 'write architecture documentation'
-  - 'generate a project README'
-  - 'document setup and deployment'
-  - 'explain the repository structure'
+description: Document repository architecture, onboarding and implementation flows. Use when the user requests this capability; default to read-only assessment unless changes are explicitly authorized.
+metadata:
+  version: "3.0.0"
 ---
-
 # Codebase Documenter
 
-Produce a repository-level Markdown documentation set grounded in the current source code, configuration, tests, and operational files.
+## Scope and activation
+Use for: document repository architecture, onboarding and implementation flows. Do not activate for unrelated requests. Modes: quick, standard, deep. Default to the first mode. An explicit request to create a named report authorizes that report only, not edits to source or configuration.
 
-## When To Use
-
-Use for:
-
-- New-team onboarding.
-- Repository structure and architecture documentation.
-- Development, test, deployment, and contribution guides.
-- A full README or multi-page project documentation set.
-
-Use `technical-docs` for one feature's API, CLI, schema, or integration contract. Use `visualize-diagram` when a diagram materially improves the documentation. Use `architecture-diagram` only when the user explicitly requests a polished interactive artifact. Use the external `diagram-design` skill when the user wants branded editorial HTML/SVG.
-
-## Depth
-
-- **Quick:** `README.md` and `ARCHITECTURE.md`.
-- **Moderate (default):** README, architecture, components, development, deployment, and contributing docs.
-- **Deep:** Moderate set plus walkthroughs for 2–3 key flows, a test-coverage map, and an onboarding validation script.
+## Inputs
+- Target repository or bounded component; requested mode and output location.
+- Relevant evidence: manifests, entry points, module boundaries, tests, deployment configuration.
+- Existing instructions, protected paths, approval boundaries and available tools.
 
 ## Workflow
+1. Read applicable repository instructions. Establish scope, revision if available, and current changes; do not reset user work.
+2. Follow [the playbook](references/playbook.md) for domain-specific analysis.
+3. Record findings with file/symbol or command-result references and distinguish observed, inferred and unknown facts.
+4. Before source changes, obtain or identify explicit authorization for the scope, capture baseline checks, and plan reversible changes. Stop if baseline is unavailable or failing unless separately authorized to investigate it.
+5. Verify the result using the gate below. Use [the report template](assets/report.md). Report missing evidence and checks honestly.
 
-1. Inspect root configuration, package/build manifests, entry points, tests, deployment files, and existing docs.
-2. Run `bash scripts/map-workspace.sh <repository-root>` to inventory non-generated directories, file types, file counts, and line counts. Use the report to map directories and identify public/runtime boundaries; inspect representative source files before assigning responsibilities.
-3. Trace key flows only far enough to explain ownership, data handoffs, and failure behavior.
-4. Draft documentation using `references/templates.md` and `references/best-practices.md`.
-5. Add a Mermaid or SVG diagram through `visualize-diagram` when it reduces explanation complexity.
-6. Validate every command, path, symbol reference, and stated dependency against the repository.
-7. In update mode, preserve developer-authored sections and update only stale generated material.
+## Outputs
+README draft, component catalog, architecture overview, source map, onboarding checklist. Default to a response or a new scoped artifact; never overwrite an existing artifact without authorization.
 
-## Required Coverage
+## Verification gate
+Every component and command has a source locator; unexecuted commands are labeled; no inferred service is presented as deployed.
 
-1. Project purpose and audience.
-2. High-level architecture and boundaries.
-3. Directory structure.
-4. Key component responsibilities.
-5. External dependencies and integrations.
-6. Data models or schemas when relevant.
-7. Development prerequisites and setup.
-8. Coding conventions and testing.
-9. Deployment and operations.
-10. Contribution workflow.
+## Handoff and failure
+State scope, changes, verification commands and results, blockers, residual risks and next owner. Do not claim success when required checks are missing. Optional peer skills may be used if installed; otherwise complete the bounded task independently. No external uploads, deployment, dependency installation or destructive commands without explicit permission.
 
-## Output Contract
+## Advanced execution reference
+Load [advanced methodology](references/advanced.md) for nontrivial work and [evidence contract](assets/evidence-contract.md) before handoff. These supplement, not replace, the existing workflow and authorization gates.
 
-- Use Markdown files unless another format is explicitly requested.
-- Save to the user-specified output root, or `docs/` by default.
-- Use exact commands from project manifests; do not invent commands.
-- Ground claims in source files and include file paths for important implementation facts.
-- For `COMPONENTS.md`, derive the directory tree and metrics from `scripts/map-workspace.sh`; do not estimate file counts or line counts manually.
-- Mark genuinely unresolved facts as open questions rather than guessing.
-
-## Verification
-
-- Search output for unresolved `TODO`, `PLACEHOLDER`, and `TBD` markers.
-- Verify every listed directory and command.
-- Confirm the `COMPONENTS.md` directory tree agrees with the workspace-mapper report and excludes generated/dependency directories unless they are operationally relevant.
-- Confirm examples match current source and configuration.
-- Confirm at least one current architecture or flow diagram is embedded when diagrams are requested.
-
-## Stop Conditions
-
-Stop and report the blocker when the repository cannot be read or the required source of truth is inaccessible.
+For language-specific discovery and verification, load [ecosystem adapters](references/ecosystems.md).

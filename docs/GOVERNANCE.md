@@ -1,0 +1,4 @@
+# Governance and integration
+The host retains authorization and policy authority. Skills supply procedural guidance, not permissions. Read-only discovery is the default. Writing a requested report is distinct from implementing recommendations. For mutation record scope, allowed paths, baseline, approval, change IDs, verification and rollback plan. High-risk changes (security, public interfaces, data migrations, production) require separate explicit authorization. Never overwrite existing user changes. Stop when scope is ambiguous or required verification cannot run. Corebase DevFlow integration is conceptual and has not been tested; map the evidence ledger to its artifact and verification contracts before enabling automatic handoff.
+
+Use the versioned handoff contract in `integration/` to exchange evidence; the host must independently validate authorization. An approved handoff is not deployment permission.

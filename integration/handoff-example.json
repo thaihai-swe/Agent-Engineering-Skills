@@ -1,0 +1,1 @@
+{"schema_version":"1.0","skill":"codebase-documenter","scope":["src"],"revision":"unknown","mode":"quick","authorization":"read-only","outcome":"report-only","artifacts":[],"checks":[{"id":"source-map","required":true,"status":"not-run","evidence":"Example only"}],"limitations":["Illustrative handoff, not actual verification evidence"]}

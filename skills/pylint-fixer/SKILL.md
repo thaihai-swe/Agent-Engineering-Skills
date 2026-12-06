@@ -1,117 +1,34 @@
 ---
 name: pylint-fixer
-description: Collect every Pylint issue in a Python path and fix them until the scan is clean or remaining findings are explicitly blocked. Use when the user wants to run Pylint, clear a Pylint report, fix lint errors/warnings/refactors, or make Python code pylint-clean.
-tags: ['python', 'pylint', 'lint', 'refactor', 'quality']
-triggers:
-  - 'fix pylint'
-  - 'pylint issues'
-  - 'run pylint'
-  - 'make pylint clean'
-  - 'fix all pylint'
-  - 'lint python'
-  - 'pylint fixer'
+description: Analyze and fix Python Pylint findings using the existing project configuration. Use when the user requests this capability; default to read-only assessment unless changes are explicitly authorized.
+metadata:
+  version: "3.0.0"
 ---
-
 # Pylint Fixer
 
-Collect every Pylint finding in the requested Python scope, fix them in source, and re-scan until the report is clean or each leftover issue has an explicit blocker.
+## Scope and activation
+Use for: analyze and fix python pylint findings using the existing project configuration. Do not activate for unrelated requests. Modes: scan, plan, apply, verify. Default to the first mode. An explicit request to create a named report authorizes that report only, not edits to source or configuration.
 
-## When To Use
-
-Use for:
-
-- Running Pylint across a file, package, or repository.
-- Clearing an existing Pylint report or CI lint failure.
-- Fixing convention, warning, error, refactor, and fatal findings.
-- Making a Python path pylint-clean before a PR.
-
-Do not use for:
-
-- Generating project coding standards: use `coding-rules-generator`.
-- Detecting GoF design patterns: use `design-patterns`.
-- Documenting the repository: use `codebase-documenter`.
-
-## Operating Modes
-
-| Mode | Use when | Behavior |
-| --- | --- | --- |
-| `fix` (default) | User wants issues collected and resolved | Collect, classify, edit source, re-scan, report |
-| `collect` | User only wants the current Pylint inventory | Run the collector and write the report; do not edit |
-| `verify` | A previous fix pass needs confirmation | Re-scan and compare against a baseline report |
-
-If the user says "get all Pylint issues and fix them", use `fix`.
+## Inputs
+- Target repository or bounded component; requested mode and output location.
+- Relevant evidence: pyproject.toml, pylintrc, Python version, Pylint JSON output, tests.
+- Existing instructions, protected paths, approval boundaries and available tools.
 
 ## Workflow
+1. Read applicable repository instructions. Establish scope, revision if available, and current changes; do not reset user work.
+2. Follow [the playbook](references/playbook.md) for domain-specific analysis.
+3. Record findings with file/symbol or command-result references and distinguish observed, inferred and unknown facts.
+4. Before source changes, obtain or identify explicit authorization for the scope, capture baseline checks, and plan reversible changes. Stop if baseline is unavailable or failing unless separately authorized to investigate it.
+5. Verify the result using the gate below. Use [the report template](assets/report.md). Report missing evidence and checks honestly.
 
-1. Resolve the target path. Use the user-specified file or directory; otherwise the current project root.
-2. Discover Python files, Pylint config, and generated/excluded paths using `references/config-discovery.md`.
-3. Confirm Pylint is available (`python3 -m pylint` preferred). Do not install packages globally. If Pylint is missing, stop and report the installer command for the project environment.
-4. Collect the baseline:
-   ```bash
-   python3 scripts/collect-pylint.py <target> --output artifacts/pylint/baseline.json
-   ```
-5. Classify every issue with `references/message-fix-guide.md` and `references/safety-rules.md`.
-6. Fix in this order, one file or tightly related batch at a time:
-   1. Fatal / syntax
-   2. Error (`E`)
-   3. Warning (`W`) that is unused code, encoding, except-handling, or logging
-   4. Convention (`C`) formatting and imports
-   5. Convention naming, updating every in-repo reference
-   6. Refactor (`R`) structure, helpers, and duplication
-7. After each batch, re-collect on the touched files. Do not leave a file worse than its previous score.
-8. Run a final full scan:
-   ```bash
-   python3 scripts/collect-pylint.py <target> --output artifacts/pylint/current.json
-   python3 scripts/verify-pylint.py --baseline artifacts/pylint/baseline.json --current artifacts/pylint/current.json
-   ```
-9. Write `artifacts/pylint/fix-report.md` from `templates/fix-report.md`.
-10. Stop only when the current report has zero issues, or every remaining issue is listed with a concrete blocker.
+## Outputs
+Pylint baseline and final diagnostics, patch ledger, verification status. Default to a response or a new scoped artifact; never overwrite an existing artifact without authorization.
 
-## Fix Rules
+## Verification gate
+Do not add blanket disables or change scoring thresholds; missing Pylint is a blocker, not a clean result.
 
-- Prefer a real source fix over `# pylint: disable`.
-- A disable comment is allowed only when the finding is a proven false positive or a generated-code exception, and the comment names the exact symbol plus a one-line reason.
-- Do not change public function, class, or CLI names unless every in-repo caller, test, and documented command is updated in the same pass.
-- Do not delete code just because Pylint marks it unused when it is a public API, pytest fixture, Django/Flask route, or runtime plugin entry.
-- Do not reformat or refactor files that have no findings.
-- Do not edit generated files listed in `references/config-discovery.md`.
-- Keep runtime behavior the same unless the finding is a real defect (`E`, dangerous `W0702`/`W0703`, wrong comparison, missing encoding, resource leak).
-- Never broaden exceptions, swallow errors, or weaken tests to silence Pylint.
+## Handoff and failure
+State scope, changes, verification commands and results, blockers, residual risks and next owner. Do not claim success when required checks are missing. Optional peer skills may be used if installed; otherwise complete the bounded task independently. No external uploads, deployment, dependency installation or destructive commands without explicit permission.
 
-## Output Contract
-
-Default output root is `artifacts/pylint/` unless the user names another directory:
-
-```text
-artifacts/pylint/baseline.json
-artifacts/pylint/current.json
-artifacts/pylint/fix-report.md
-```
-
-The report must include:
-
-- Target path and Pylint config used
-- Baseline vs current counts by type and symbol
-- Files changed
-- Issues fixed
-- Issues remaining, each with a blocker reason
-- Commands the user can re-run
-
-## Verification
-
-- Re-run the collector on the full target before finishing.
-- Confirm current total is `0`, or every leftover issue is in the report.
-- Confirm no new Pylint symbols were introduced.
-- Search changed files for leftover `# pylint: disable` comments that lack a reason.
-- Confirm tests or importability of touched modules when an `E` or rename was applied.
-
-## Stop Conditions
-
-Stop and report the blocker when:
-
-- The target contains no Python files.
-- Pylint is not installed in the project environment.
-- The requested path is unreadable.
-- A remaining issue requires an unavailable third-party stub, secret, or external contract change.
-
-Do not stop early just because the issue count is high. Continue file by file until the scan is clean or every leftover finding has a blocker.
+## Advanced execution reference
+Load [advanced methodology](references/advanced.md) for nontrivial work and [evidence contract](assets/evidence-contract.md) before handoff. These supplement, not replace, the existing workflow and authorization gates.

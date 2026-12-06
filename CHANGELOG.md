@@ -1,10 +1,13 @@
 # Changelog
 
-All notable changes to the Agent Architect Toolkit will be documented in this file.
+## 3.0.0
+- Upgrade all 16 skill definitions with advanced methodology and evidence contracts.
+- Add ecosystem adapters, Graphviz-based architecture export and searchable HTML.
+- Validate YAML metadata and evaluation fixtures, add reviewed-result scoring (77 cases).
+- Add installer profiles, handoff schema and semantic gates, expanded regression coverage and CI matrix.
+- Existing skill names and codebase-shrink helpers retained; renderer now requires Graphviz for graphical formats. Install upgrades into a staging directory, not over existing skills.
 
-## [Unreleased]
+# Changelog
 
-### Added
-- Added `prompt-optimizer` skill for rewriting, structuring, iterating, evaluating, and comparing AI system/user/image prompts with canonical templates and evaluation rubrics.
-- Added `pylint-fixer` skill for collecting, fixing, and verifying Pylint issues across Python files and projects.
-- Documented external integration and decision boundaries for [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) alongside `architecture-diagram` and `visualize-diagram`.
+## 2.0.0
+Independent rebuild with 16 skills, read-only defaults, evidence contracts, local installer, validation and evaluation fixtures. Includes previously created codebase-shrink v1.0.0 unchanged.

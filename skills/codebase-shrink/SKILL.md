@@ -3,7 +3,7 @@ name: codebase-shrink
 description: Identify and safely remove dead code, unused files, dependencies, assets, stale configuration and redundant implementations using scoped evidence, reversible changes and regression gates. Use for repository slimming, dependency pruning, bundle reduction, legacy cleanup, or reducing agent context. Defaults to read-only discovery; never treats passing tests or absent text references as proof of non-use.
 compatibility: Coding agents with repository read access; Git and project-native verification tools for changes. Python 3.9+ for optional inventory and comparison scripts. No external CLI required.
 metadata:
-  version: "1.0.0"
+  version: "3.0.0"
   category: engineering-maintenance
 ---
 
@@ -74,3 +74,6 @@ Return mode; scope and baseline status; candidate table with evidence and risk; 
 ## Optional external tool
 
 The workflow is inspired by [shrink-anything](https://github.com/EL4CTEO/shrink-anything). If already installed and authorized, its read-only discovery can supplement analysis. Review local `--help` and [references/tooling.md](references/tooling.md). Do not download, install, invoke destructive commands, or grant MCP permissions implicitly. Use this skill's stricter gates even when external tooling claims an item is removable.
+
+## Advanced execution reference
+Load [advanced methodology](references/advanced.md) for nontrivial work and [evidence contract](assets/evidence-contract.md) before handoff. These supplement, not replace, the existing workflow and authorization gates.
