@@ -1,0 +1,7 @@
+{
+  "environment_id": "example-pinned-toolchain-and-config",
+  "checks": [
+    {"id": "build", "command": "dotnet build -c Release", "status": "pass", "exit_code": 0, "evidence": "example/build.log"},
+    {"id": "tests", "command": "dotnet test -c Release", "status": "pass", "exit_code": 0, "evidence": "example/tests.log", "tests": {"total": 2, "passed": 2, "failed": 0, "skipped": 0, "ids": ["Cart.Add", "Cart.Remove"], "skipped_ids": []}}
+  ]
+}

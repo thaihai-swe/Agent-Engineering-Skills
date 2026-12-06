@@ -1,0 +1,13 @@
+# Candidate C-___
+- Type / path / symbol / owner:
+- Proposed minimal change:
+- Positive evidence (tool, command, output reference):
+- Contrary evidence / dynamic references / external consumers:
+- Risk and rationale:
+- Expected savings (estimate, unit, basis):
+- Approval and scope:
+- Preimage and recovery method:
+- Required verification / contract checks:
+- Actual verification and evidence links:
+- Result: proposed | deferred | rejected | retained | rollback-required
+- Measured savings and limitations:

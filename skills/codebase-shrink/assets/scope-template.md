@@ -1,0 +1,11 @@
+# Reduction scope
+- Mode / authority / approver:
+- Repository / revision / workspace status:
+- App, library, or monorepo:
+- Included / protected paths:
+- Owners and consumer boundaries:
+- Supported environments / feature variants:
+- Required checks and expected test selection:
+- Metrics and comparison method:
+- Recovery mechanism / evidence location:
+- Unknowns / stop conditions:
